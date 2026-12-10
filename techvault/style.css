@@ -1,0 +1,267 @@
+:root {
+  --bg: #f4efe6;
+  --panel: #fcfaf5;
+  --panel-2: #ebe4d6;
+  --text: #23201c;
+  --muted: #5c564c;
+  --border: #d6cbb8;
+
+  /* Terracotta / Brick Red + Olive Green */
+  --terracotta: #b54836;
+  --terracotta-hover: #963828;
+  --olive: #586e32;
+  --olive-hover: #455825;
+  --olive-soft: rgba(88, 110, 50, 0.14);
+  --terracotta-soft: rgba(181, 72, 54, 0.14);
+
+  --ok-bg: rgba(88, 110, 50, 0.16);
+  --ok-text: #38491d;
+  --ok-border: rgba(88, 110, 50, 0.42);
+
+  --err-bg: rgba(181, 72, 54, 0.16);
+  --err-text: #7d291c;
+  --err-border: rgba(181, 72, 54, 0.45);
+
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Navigare — Verde măsliniu profund cu accente calde */
+nav {
+  background: var(--olive);
+  padding: 11px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  border-bottom: 3px solid var(--terracotta);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav b {
+  color: #fbf8f1;
+  font-size: 1.08rem;
+  letter-spacing: 0.3px;
+  margin-right: 10px;
+}
+
+nav a {
+  color: #eef2e4;
+  text-decoration: none;
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+nav .r {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f3f6ec;
+  font-size: 0.88rem;
+}
+
+nav .r a {
+  background: var(--terracotta);
+  color: #fff;
+  padding: 5px 10px;
+}
+
+nav .r a:hover {
+  background: var(--terracotta-hover);
+}
+
+/* Conținut principal */
+main {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 18px 40px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text);
+  border-left: 5px solid var(--terracotta);
+  padding-left: 12px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* Mesaje flash / status */
+.msg {
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  border: 1px solid transparent;
+  font-size: 0.93rem;
+  font-weight: 500;
+}
+
+.msg.ok, .ok {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border-color: var(--ok-border);
+}
+
+.msg.err, .err {
+  background: var(--err-bg);
+  color: var(--err-text);
+  border-color: var(--err-border);
+}
+
+/* Formulare */
+form.f, .f {
+  background: var(--panel);
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--olive);
+  border-radius: var(--radius);
+  max-width: 560px;
+  box-shadow: 0 4px 14px rgba(35, 32, 28, 0.05);
+}
+
+form.inline {
+  display: inline-block;
+  margin: 0;
+}
+
+label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+label:first-child {
+  margin-top: 0;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 0.94rem;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px var(--terracotta-soft);
+}
+
+/* Butoane — Terracotta principal + Olive pentru acțiuni secundare */
+button, .btn {
+  background: var(--terracotta);
+  color: #fff;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  transition: background 0.15s;
+}
+
+button:hover, .btn:hover {
+  background: var(--terracotta-hover);
+}
+
+.btn.olive, button.olive {
+  background: var(--olive);
+}
+
+.btn.olive:hover, button.olive:hover {
+  background: var(--olive-hover);
+}
+
+button.danger {
+  background: #8f2d1e;
+  margin-top: 0;
+}
+
+button.danger:hover {
+  background: #6e2115;
+}
+
+/* Tabele */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 10px;
+  box-shadow: 0 4px 14px rgba(35, 32, 28, 0.04);
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid rgba(214, 203, 184, 0.55);
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+th:last-child, td:last-child {
+  border-right: none;
+}
+
+th {
+  background: var(--panel-2);
+  color: var(--olive);
+  font-weight: 700;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) td {
+  background: rgba(88, 110, 50, 0.035);
+}
+
+tbody tr:hover td {
+  background: var(--terracotta-soft);
+}
