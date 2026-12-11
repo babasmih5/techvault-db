@@ -1,1 +1,4 @@
-1. Se asteapta o idee cu functionalitati si tehnologii ale aplicatiei finale, care trebuie de asemenea prezentata la final.
+1. In inc.php am practic "nucleul principal", unde se deschide sesiunea website-ului local, a bazei de date si initializeaza header, footer, functii de verificare a rolurilor, daca e administrator sau client si una din cele mai importante, place_Single_product_order care permite user-ului sa faca acea comanda care ulterior ramane in stadiul de 'In Asteptare' pana un administrator o va accepta din panoul sau.
+2. Index, clar, pe langa pagina principala, are o functionalitate pentru admin de a vedea comenzile in asteptare, veniturile si inca doua chestii.
+3. Produse listeaza produse, categorii, producatori, furnizori si actiunile specifice pentru client si admin. place_Single_product_order e prezenta si aici pentru a face identificarea (atribuirea ID-urilor).
+4. Comenzi strict pentru operatiuni cu ele, save, delete, statusuri, accept, nothing more.
