@@ -6,10 +6,7 @@ head('Acasa');
 
 if (is_admin()):
     $venit = (float)$pdo->query("
-        SELECT COALESCE(SUM(d.cantitate * d.pret_unitar * (1 - d.discount / 100)), 0)
-        FROM DETALII_COMANDA d
-        JOIN COMENZI c ON c.id_comanda = d.id_comanda
-        WHERE c.status <> 'Anulata'
+        SELECT COALESCE(SUM(total), 0) FROM VW_COMENZI_TOTAL WHERE status <> 'Anulata'
     ")->fetchColumn();
 
     $comenziAsteptare = (int)$pdo->query("
@@ -25,11 +22,10 @@ if (is_admin()):
     $totalClienti = (int)$pdo->query("SELECT COUNT(*) FROM CLIENTI")->fetchColumn();
 
     $ultimeleComenzi = $pdo->query("
-        SELECT c.id_comanda, CONCAT(cl.nume, ' ', cl.prenume) AS client,
-               c.status, c.metoda_plata, DATE_FORMAT(c.data_comanda, '%d.%m.%Y %H:%i') AS data_fmt
-        FROM COMENZI c
-        JOIN CLIENTI cl ON cl.id_client = c.id_client
-        ORDER BY c.id_comanda DESC
+        SELECT id_comanda, client, status, metoda_plata,
+               DATE_FORMAT(data_comanda, '%d.%m.%Y %H:%i') AS data_fmt
+        FROM VW_COMENZI_TOTAL
+        ORDER BY id_comanda DESC
         LIMIT 3
     ")->fetchAll();
 ?>
@@ -83,32 +79,18 @@ if (is_admin()):
     $categorii = (int)$pdo->query("SELECT COUNT(*) FROM CATEGORII")->fetchColumn();
 
     $recomandate = $pdo->query("
-        SELECT p.nume_produs, c.nume_categorie, p.pret, p.stoc, p.garantie_luni,
-               ROUND(AVG(r.rating), 1) AS nota
-        FROM PRODUSE p
-        JOIN CATEGORII c ON c.id_categorie = p.id_categorie
-        LEFT JOIN RECENZII r ON r.id_produs = p.id_produs
-        WHERE p.stoc > 0
-        GROUP BY p.id_produs
-        ORDER BY nota DESC, p.id_produs ASC
+        SELECT nume_produs, nume_categorie, pret, stoc, garantie_luni, nota
+        FROM VW_PRODUSE_RECOMANDATE
+        ORDER BY nota DESC, id_produs ASC
         LIMIT 3
     ")->fetchAll();
 
     $stMele = $pdo->prepare("
-        SELECT c.id_comanda,
-               DATE_FORMAT(c.data_comanda, '%d.%m.%Y %H:%i') AS data_fmt,
-               c.metoda_plata,
-               c.status,
-               COALESCE(SUM(d.cantitate * d.pret_unitar * (1 - d.discount / 100)), 0) AS total,
-               GROUP_CONCAT(CONCAT(p.nume_produs, ' (x', d.cantitate, ')') SEPARATOR ', ') AS produse
-        FROM COMENZI c
-        JOIN CLIENTI cl ON cl.id_client = c.id_client
-        JOIN UTILIZATORI u ON u.id_utilizator = cl.id_utilizator
-        LEFT JOIN DETALII_COMANDA d ON d.id_comanda = c.id_comanda
-        LEFT JOIN PRODUSE p ON p.id_produs = d.id_produs
-        WHERE u.username = ?
-        GROUP BY c.id_comanda
-        ORDER BY c.id_comanda DESC
+        SELECT id_comanda, DATE_FORMAT(data_comanda, '%d.%m.%Y %H:%i') AS data_fmt,
+               metoda_plata, status, total, produse
+        FROM VW_CLIENT_COMENZI
+        WHERE username = ?
+        ORDER BY id_comanda DESC
     ");
     $stMele->execute([$_SESSION['user']]);
     $comenzileMele = $stMele->fetchAll();

@@ -255,10 +255,7 @@ if ($a === 'view') {
     <?php foot(); exit;
 }
 
-$rows = $pdo->query("SELECT c.*, CONCAT(cl.nume,' ',cl.prenume) AS client,
-    COALESCE(SUM(d.cantitate*d.pret_unitar*(1-d.discount/100)),0) AS total
-    FROM COMENZI c JOIN CLIENTI cl USING(id_client) LEFT JOIN DETALII_COMANDA d USING(id_comanda)
-    GROUP BY c.id_comanda ORDER BY c.id_comanda DESC")->fetchAll();
+$rows = $pdo->query("SELECT * FROM VW_COMENZI_TOTAL ORDER BY id_comanda DESC")->fetchAll();
 head('Comenzi');
 ?>
 <div class="tools"><a class="btn" href="comenzi.php?a=new">+ Comanda noua</a></div>
